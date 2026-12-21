@@ -38,13 +38,19 @@ public class BookingWithAuthTests extends TestConfigBookingApi {
 
         String token = response.jsonPath().getString("token");
 
+        String bookingId = given()
+                .body(new Booking())
+                .when()
+                .post("booking")
+                .jsonPath().getString("bookingid");
+
         Booking booking = new Booking();
 
         given()
                 .header("Cookie", "token=" + token)
                 .when()
                 .body(booking)
-                .put("booking/1")
+                .put("booking/" + bookingId)
                 .then()
                 .statusCode(200);
     }
